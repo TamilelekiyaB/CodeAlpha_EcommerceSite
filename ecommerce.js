@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3005;
 const JWT_SECRET = 'ecommerce-secret-key-2024-change-this-in-production';
 
 // Initialize database
@@ -72,21 +72,21 @@ db.serialize(() => {
     db.get('SELECT COUNT(*) as count FROM products', (err, row) => {
         if (row.count === 0) {
             const sampleProducts = [
-                ['MacBook Pro 16"', 'Apple MacBook Pro 16-inch with M3 Pro chip', 2399.99, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop', 'Electronics', 25],
-                ['Sony WH-1000XM5', 'Wireless noise-cancelling headphones', 399.99, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop', 'Electronics', 50],
-                ['Nike Air Max', 'Premium running shoes for all terrains', 129.99, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop', 'Fashion', 100],
-                ['iPhone 15 Pro', 'Latest iPhone with A17 Pro chip', 999.99, 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&auto=format&fit=crop', 'Electronics', 75],
-                ['Samsung 4K TV', '55-inch 4K Ultra HD Smart TV', 699.99, 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&auto=format&fit=crop', 'Electronics', 30],
-                ['Leather Jacket', 'Premium genuine leather jacket', 199.99, 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop', 'Fashion', 40],
-                ['Coffee Machine', 'Automatic espresso machine with grinder', 299.99, 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&auto=format&fit=crop', 'Home', 20],
-                ['Smart Watch', 'Fitness tracker with heart rate monitor', 249.99, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop', 'Electronics', 60],
-                ['Backpack', 'Water-resistant travel backpack 30L', 79.99, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop', 'Fashion', 120],
-                ['Desk Lamp', 'LED desk lamp with touch control', 49.99, 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&auto=format&fit=crop', 'Home', 80],
-                ['Water Bottle', 'Insulated stainless steel 1L bottle', 34.99, 'https://images.unsplash.com/photo-1523362628745-0c100150b504?w=600&auto=format&fit=crop', 'Sports', 200],
-                ['Gaming Mouse', 'Wireless gaming mouse with RGB lighting', 89.99, 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=600&auto=format&fit=crop', 'Electronics', 150],
-                ['Yoga Mat', 'Premium non-slip yoga mat', 29.99, 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&auto=format&fit=crop', 'Sports', 300],
-                ['Bluetooth Speaker', 'Portable waterproof speaker', 119.99, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600&auto=format&fit=crop', 'Electronics', 90],
-                ['Cookware Set', '10-piece non-stick cookware set', 159.99, 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&auto=format&fit=crop', 'Home', 45]
+                ['MacBook Pro 16"', 'Apple MacBook Pro 16-inch with M3 Pro chip', 2399.99, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&h=600&fit=crop', 'Electronics', 25],
+                ['Sony WH-1000XM5', 'Wireless noise-cancelling headphones', 399.99, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=600&fit=crop', 'Electronics', 50],
+                ['Nike Air Max', 'Premium running shoes for all terrains', 129.99, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=600&fit=crop', 'Fashion', 100],
+                ['iPhone 15 Pro', 'Latest iPhone with A17 Pro chip', 999.99, 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=800&h=600&fit=crop', 'Electronics', 75],
+                ['Samsung 4K TV', '55-inch 4K Ultra HD Smart TV', 699.99, 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&h=600&fit=crop', 'Electronics', 30],
+                ['Leather Jacket', 'Premium genuine leather jacket', 199.99, 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&h=600&fit=crop', 'Fashion', 40],
+                ['Coffee Machine', 'Automatic espresso machine with grinder', 299.99, 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=600&fit=crop', 'Home', 20],
+                ['Smart Watch', 'Fitness tracker with heart rate monitor', 249.99, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=600&fit=crop', 'Electronics', 60],
+                ['Backpack', 'Water-resistant travel backpack 30L', 79.99, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=600&fit=crop', 'Fashion', 120],
+                ['Desk Lamp', 'LED desk lamp with touch control', 49.99, 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&h=600&fit=crop', 'Home', 80],
+                ['Water Bottle', 'Insulated stainless steel 1L bottle', 34.99, 'https://images.unsplash.com/photo-1523362628745-0c100150b504?w=800&h=600&fit=crop', 'Sports', 200],
+                ['Gaming Mouse', 'Wireless gaming mouse with RGB lighting', 89.99, 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=800&h=600&fit=crop', 'Electronics', 150],
+                ['Yoga Mat', 'Premium non-slip yoga mat', 29.99, 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=800&h=600&fit=crop', 'Sports', 300],
+                ['Bluetooth Speaker', 'Portable waterproof speaker', 119.99, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&h=600&fit=crop', 'Electronics', 90],
+                ['Cookware Set', '10-piece non-stick cookware set', 159.99, 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&h=600&fit=crop', 'Home', 45]
             ];
 
             const stmt = db.prepare('INSERT INTO products (name, description, price, image_url, category, stock) VALUES (?, ?, ?, ?, ?, ?)');
@@ -517,7 +517,7 @@ app.get('/', (req, res) => {
             }
             
             .app-container {
-                max-width: 1200px;
+                max-width: 1400px;
                 margin: 0 auto;
                 padding: 20px;
                 background: white;
@@ -684,23 +684,25 @@ app.get('/', (req, res) => {
             /* Products Grid */
             .products-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-                gap: 2rem;
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                gap: 2.5rem;
             }
             
             .product-card {
                 background: white;
                 border-radius: 15px;
                 overflow: hidden;
-                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
                 transition: all 0.3s;
                 cursor: pointer;
                 position: relative;
+                border: 1px solid #e5e7eb;
             }
             
             .product-card:hover {
                 transform: translateY(-10px);
                 box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+                border-color: #667eea;
             }
             
             .product-badge {
@@ -713,12 +715,21 @@ app.get('/', (req, res) => {
                 border-radius: 15px;
                 font-size: 0.8rem;
                 font-weight: bold;
+                z-index: 2;
+            }
+            
+            .product-image-container {
+                width: 100%;
+                height: 300px;
+                overflow: hidden;
+                position: relative;
             }
             
             .product-image {
                 width: 100%;
-                height: 200px;
+                height: 100%;
                 object-fit: cover;
+                object-position: center;
                 transition: transform 0.5s;
             }
             
@@ -727,13 +738,13 @@ app.get('/', (req, res) => {
             }
             
             .product-content {
-                padding: 1.5rem;
+                padding: 1.8rem;
             }
             
             .product-title {
-                font-size: 1.3rem;
+                font-size: 1.4rem;
                 font-weight: 700;
-                margin-bottom: 0.5rem;
+                margin-bottom: 0.8rem;
                 color: #333;
                 display: -webkit-box;
                 -webkit-line-clamp: 1;
@@ -743,29 +754,39 @@ app.get('/', (req, res) => {
             
             .product-description {
                 color: #666;
-                font-size: 0.95rem;
-                margin-bottom: 1rem;
+                font-size: 1rem;
+                margin-bottom: 1.2rem;
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
                 -webkit-box-orient: vertical;
                 overflow: hidden;
-                min-height: 2.8rem;
+                min-height: 3rem;
+                line-height: 1.6;
             }
             
             .product-price {
-                font-size: 1.4rem;
+                font-size: 1.6rem;
                 font-weight: 800;
                 color: #667eea;
-                margin-bottom: 1rem;
+                margin-bottom: 1.2rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .product-price .currency {
+                font-size: 1.3rem;
+                font-weight: 600;
             }
             
             .product-stock {
                 color: #666;
-                font-size: 0.9rem;
-                margin-bottom: 1rem;
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
                 display: flex;
                 align-items: center;
                 gap: 0.5rem;
+                padding: 0.5rem 0;
             }
             
             .product-stock.in-stock {
@@ -782,7 +803,7 @@ app.get('/', (req, res) => {
             
             .product-actions {
                 display: flex;
-                gap: 0.5rem;
+                gap: 0.8rem;
             }
             
             /* Modal Styles */
@@ -793,7 +814,7 @@ app.get('/', (req, res) => {
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: rgba(0,0,0,0.7);
+                background: rgba(0,0,0,0.8);
                 z-index: 2000;
                 justify-content: center;
                 align-items: center;
@@ -810,7 +831,7 @@ app.get('/', (req, res) => {
                 padding: 2.5rem;
                 border-radius: 20px;
                 width: 90%;
-                max-width: 500px;
+                max-width: 600px;
                 max-height: 90vh;
                 overflow-y: auto;
                 position: relative;
@@ -836,10 +857,19 @@ app.get('/', (req, res) => {
                 cursor: pointer;
                 color: #666;
                 transition: color 0.3s;
+                background: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             }
             
             .close:hover {
-                color: #333;
+                color: #667eea;
+                background: #f0f4ff;
             }
             
             /* Auth Forms */
@@ -920,9 +950,10 @@ app.get('/', (req, res) => {
             }
             
             .cart-item-image {
-                width: 100px;
-                height: 100px;
+                width: 120px;
+                height: 120px;
                 object-fit: cover;
+                object-position: center;
                 border-radius: 10px;
             }
             
@@ -934,12 +965,13 @@ app.get('/', (req, res) => {
                 font-weight: 700;
                 margin-bottom: 0.5rem;
                 color: #333;
+                font-size: 1.1rem;
             }
             
             .cart-item-price {
                 color: #667eea;
                 font-weight: 600;
-                font-size: 1.1rem;
+                font-size: 1.2rem;
             }
             
             .cart-item-quantity {
@@ -1098,7 +1130,12 @@ app.get('/', (req, res) => {
                 }
                 
                 .products-grid {
-                    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                    gap: 2rem;
+                }
+                
+                .product-image-container {
+                    height: 250px;
                 }
                 
                 .product-actions {
@@ -1111,8 +1148,13 @@ app.get('/', (req, res) => {
                 }
                 
                 .cart-item-image {
-                    width: 150px;
-                    height: 150px;
+                    width: 180px;
+                    height: 180px;
+                }
+                
+                .modal-content {
+                    padding: 1.5rem;
+                    width: 95%;
                 }
             }
             
@@ -1135,11 +1177,16 @@ app.get('/', (req, res) => {
                 
                 .products-grid {
                     grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                }
+                
+                .product-image-container {
+                    height: 220px;
                 }
                 
                 .modal-content {
-                    padding: 1.5rem;
-                    width: 95%;
+                    padding: 1rem;
+                    width: 98%;
                 }
             }
             
@@ -1229,7 +1276,7 @@ app.get('/', (req, res) => {
                     <div style="padding: 2rem;">
                         <i class="fas fa-shipping-fast" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
                         <h3 style="margin-bottom: 1rem; color: #333;">Fast Delivery</h3>
-                        <p>Free shipping on orders over $50. Delivery in 2-3 business days.</p>
+                        <p>Free shipping on orders over ₹500. Delivery in 2-3 business days.</p>
                     </div>
                     <div style="padding: 2rem;">
                         <i class="fas fa-shield-alt" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
@@ -1328,7 +1375,7 @@ app.get('/', (req, res) => {
                 </div>
                 <div class="cart-summary">
                     <div class="cart-total">
-                        Total: $<span id="cartTotal">0.00</span>
+                        Total: ₹<span id="cartTotal">0.00</span>
                     </div>
                     <div style="display: flex; gap: 1rem; justify-content: flex-end;">
                         <button id="clearCartBtn" class="btn btn-outline">
@@ -1356,11 +1403,11 @@ app.get('/', (req, res) => {
                     </div>
                     <div class="form-group">
                         <label for="shippingAddress"><i class="fas fa-map-marker-alt"></i> Shipping Address</label>
-                        <textarea id="shippingAddress" required rows="3" placeholder="123 Main St, City, State, ZIP Code"></textarea>
+                        <textarea id="shippingAddress" required rows="3" placeholder="123 Main St, City, State, PIN Code"></textarea>
                     </div>
                     <div class="form-group">
                         <label for="phoneNumber"><i class="fas fa-phone"></i> Phone Number</label>
-                        <input type="tel" id="phoneNumber" required placeholder="+1 (555) 123-4567">
+                        <input type="tel" id="phoneNumber" required placeholder="+91 9876543210">
                     </div>
                     <div class="form-group">
                         <label for="paymentMethod"><i class="fas fa-credit-card"></i> Payment Method</label>
@@ -1379,15 +1426,15 @@ app.get('/', (req, res) => {
                         <div style="border-top: 2px solid #ddd; padding-top: 1rem; margin-top: 1rem;">
                             <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                                 <span>Subtotal:</span>
-                                <span>$<span id="subtotal">0.00</span></span>
+                                <span>₹<span id="subtotal">0.00</span></span>
                             </div>
                             <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                                 <span>Shipping:</span>
-                                <span>$<span id="shipping">5.00</span></span>
+                                <span>₹<span id="shipping">5.00</span></span>
                             </div>
                             <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; color: #667eea;">
                                 <span>Total:</span>
-                                <span>$<span id="orderTotal">0.00</span></span>
+                                <span>₹<span id="orderTotal">0.00</span></span>
                             </div>
                         </div>
                     </div>
@@ -1417,7 +1464,7 @@ app.get('/', (req, res) => {
                 </p>
                 <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
                     <p style="margin-bottom: 0.5rem;">Order ID: <strong id="orderIdDisplay"></strong></p>
-                    <p style="margin-bottom: 0.5rem;">Total: <strong id="orderTotalDisplay"></strong></p>
+                    <p style="margin-bottom: 0.5rem;">Total: <strong>₹<span id="orderTotalDisplay"></span></strong></p>
                     <p>Estimated Delivery: <strong>3-5 business days</strong></p>
                 </div>
                 <button class="btn" onclick="location.reload()">
@@ -1607,12 +1654,17 @@ app.get('/', (req, res) => {
                         \${product.stock === 0 ? \`
                             <div class="product-badge" style="background: #999;">Out of Stock</div>
                         \` : ''}
-                        <img src="\${product.image_url}" alt="\${product.name}" class="product-image" 
-                             onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'">
+                        <div class="product-image-container">
+                            <img src="\${product.image_url}" alt="\${product.name}" class="product-image" 
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=600&fit=crop'">
+                        </div>
                         <div class="product-content">
                             <h3 class="product-title">\${product.name}</h3>
                             <p class="product-description">\${product.description}</p>
-                            <div class="product-price">$\${product.price.toFixed(2)}</div>
+                            <div class="product-price">
+                                <span class="currency">₹</span>
+                                <span>\${(product.price * 83).toLocaleString('en-IN')}</span>
+                            </div>
                             <div class="product-stock \${getStockClass(product.stock)}">
                                 <i class="fas fa-cube"></i>
                                 \${product.stock > 0 ? \`\${product.stock} in stock\` : 'Out of stock'}
@@ -1673,12 +1725,14 @@ app.get('/', (req, res) => {
                     <div class="modal-content">
                         <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
-                            <img src="\${product.image_url}" alt="\${product.name}" 
-                                 style="width: 100%; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"
-                                 onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'">
                             <div>
-                                <h2 style="margin-bottom: 1rem; color: #333;">\${product.name}</h2>
-                                <p style="color: #666; margin-bottom: 1.5rem; line-height: 1.8;">\${product.description}</p>
+                                <img src="\${product.image_url}" alt="\${product.name}" 
+                                     style="width: 100%; max-height: 500px; object-fit: cover; object-position: center; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);"
+                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=600&fit=crop'">
+                            </div>
+                            <div>
+                                <h2 style="margin-bottom: 1rem; color: #333; font-size: 1.8rem;">\${product.name}</h2>
+                                <p style="color: #666; margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.1rem;">\${product.description}</p>
                                 <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem;">
                                     <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
                                         <span style="color: #666;">Category:</span>
@@ -1693,8 +1747,8 @@ app.get('/', (req, res) => {
                                     </div>
                                     <div style="display: flex; justify-content: space-between; align-items: center;">
                                         <span style="color: #666;">Price:</span>
-                                        <span style="font-size: 1.8rem; font-weight: 800; color: #667eea;">
-                                            $\${product.price.toFixed(2)}
+                                        <span style="font-size: 2rem; font-weight: 800; color: #667eea;">
+                                            ₹\${(product.price * 83).toLocaleString('en-IN')}
                                         </span>
                                     </div>
                                 </div>
@@ -1740,7 +1794,7 @@ app.get('/', (req, res) => {
                     cart.push({
                         product_id: productId,
                         name: product.name,
-                        price: product.price,
+                        price: product.price * 83, // Convert to INR
                         image_url: product.image_url,
                         quantity: 1
                     });
@@ -1817,10 +1871,10 @@ app.get('/', (req, res) => {
                     return \`
                         <div class="cart-item">
                             <img src="\${item.image_url}" alt="\${item.name}" class="cart-item-image"
-                                 onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200'">
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop'">
                             <div class="cart-item-details">
                                 <h4 class="cart-item-title">\${item.name}</h4>
-                                <p class="cart-item-price">$\${item.price.toFixed(2)} each</p>
+                                <p class="cart-item-price">₹\${item.price.toLocaleString('en-IN')} each</p>
                                 <div class="cart-item-quantity">
                                     <button class="quantity-btn" onclick="updateQuantity(\${item.product_id}, -1)">
                                         <i class="fas fa-minus"></i>
@@ -1836,13 +1890,13 @@ app.get('/', (req, res) => {
                                 </div>
                             </div>
                             <div style="font-weight: 800; color: #333; font-size: 1.2rem;">
-                                $\${itemTotal.toFixed(2)}
+                                ₹\${itemTotal.toLocaleString('en-IN')}
                             </div>
                         </div>
                     \`;
                 }).join('');
                 
-                cartTotal.textContent = total.toFixed(2);
+                cartTotal.textContent = total.toLocaleString('en-IN');
             }
             
             // ==================== ORDER FUNCTIONS ====================
@@ -1862,7 +1916,7 @@ app.get('/', (req, res) => {
                                 <div style="font-size: 0.9rem; color: #666;">Quantity: \${item.quantity}</div>
                             </div>
                             <div style="font-weight: 600; color: #333;">
-                                $\${itemTotal.toFixed(2)}
+                                ₹\${itemTotal.toLocaleString('en-IN')}
                             </div>
                         </div>
                     \`;
@@ -1871,9 +1925,9 @@ app.get('/', (req, res) => {
                 const shipping = 5.00;
                 const total = subtotal + shipping;
                 
-                subtotalEl.textContent = subtotal.toFixed(2);
-                document.getElementById('shipping').textContent = shipping.toFixed(2);
-                orderTotalEl.textContent = total.toFixed(2);
+                subtotalEl.textContent = subtotal.toLocaleString('en-IN');
+                document.getElementById('shipping').textContent = shipping.toLocaleString('en-IN');
+                orderTotalEl.textContent = total.toLocaleString('en-IN');
             }
             
             async function handleCheckout() {
@@ -1887,10 +1941,11 @@ app.get('/', (req, res) => {
                     return;
                 }
                 
+                // Convert cart items back to original prices for API
                 const orderItems = cart.map(item => ({
                     product_id: item.product_id,
                     quantity: item.quantity,
-                    price: item.price
+                    price: item.price / 83 // Convert back to USD for API
                 }));
                 
                 try {
@@ -1917,7 +1972,7 @@ app.get('/', (req, res) => {
                         
                         // Show success modal
                         document.getElementById('orderIdDisplay').textContent = data.order.id;
-                        document.getElementById('orderTotalDisplay').textContent = \`$\${data.order.total_amount.toFixed(2)}\`;
+                        document.getElementById('orderTotalDisplay').textContent = (data.order.total_amount * 83).toLocaleString('en-IN');
                         
                         checkoutModal.style.display = 'none';
                         successModal.style.display = 'flex';
@@ -2084,6 +2139,8 @@ app.listen(PORT, () => {
     ║  📦 Database: ecommerce.db                  ║
     ║  🔐 JWT Secret: Set for authentication      ║
     ║  🛍️  Sample products loaded                 ║
+    ║  💰 Currency: Indian Rupees (₹)             ║
+    ║  🖼️  Large product images (800x600)         ║
     ║                                              ║
     ║  🔧 Available Endpoints:                    ║
     ║     GET  /api/products                      ║

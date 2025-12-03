@@ -16,7 +16,13 @@
   "devDependencies": {
     "nodemon": "^3.0.1"
   },
-  "keywords": ["ecommerce", "express", "sqlite", "shopping", "cart"],
+  "keywords": [
+    "ecommerce",
+    "express",
+    "sqlite",
+    "shopping",
+    "cart"
+  ],
   "author": "Your Name",
   "license": "MIT"
 }
