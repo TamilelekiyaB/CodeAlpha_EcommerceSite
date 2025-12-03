@@ -1,0 +1,28 @@
+{
+  "name": "fullstack-ecommerce",
+  "version": "1.0.0",
+  "description": "Complete E-commerce Application with Express.js and SQLite",
+  "main": "ecommerce.js",
+  "scripts": {
+    "start": "node ecommerce.js",
+    "dev": "nodemon ecommerce.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "ecommerce",
+    "express",
+    "sqlite",
+    "shopping",
+    "cart"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
